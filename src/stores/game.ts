@@ -11,7 +11,6 @@ export const useGameStore = defineStore(
     const team1RoundsPlayed = ref(0);
     const team2RoundsPlayed = ref(0);
     const roundDuration = ref(60); // seconds
-    const difficulty = ref('Medium'); // 'Easy', 'Medium', 'Hard'
     const currentSkips = ref(0);
     const freeSkips = ref(1);
     const wordIndex = ref(0);
@@ -34,9 +33,8 @@ export const useGameStore = defineStore(
       team2Name.value = t2;
     }
 
-    function setSettings(duration: number, level: string) {
+    function setSettings(duration: number) {
       roundDuration.value = duration;
-      difficulty.value = level;
     }
 
     function startGame() {
@@ -99,7 +97,6 @@ export const useGameStore = defineStore(
       team1RoundsPlayed,
       team2RoundsPlayed,
       roundDuration,
-      difficulty,
       currentSkips,
       freeSkips,
       wordIndex,

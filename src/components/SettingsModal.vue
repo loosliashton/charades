@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { ref, watch, computed } from 'vue';
+import { ref, watch } from 'vue';
 import { useGameStore } from '@/stores/game';
 
 const props = defineProps<{
@@ -13,28 +13,18 @@ const emit = defineEmits<{
 const gameStore = useGameStore();
 
 const duration = ref(gameStore.roundDuration);
-const difficulty = ref(gameStore.difficulty);
-
-const difficulties = ['Easy', 'Medium', 'Hard'];
-const difficultyIndex = computed({
-  get: () => difficulties.indexOf(difficulty.value),
-  set: (val) => {
-    difficulty.value = difficulties[val] || 'Medium';
-  },
-});
 
 watch(
   () => props.isOpen,
   (newVal) => {
     if (newVal) {
       duration.value = gameStore.roundDuration;
-      difficulty.value = gameStore.difficulty;
     }
   },
 );
 
 function saveSettings() {
-  gameStore.setSettings(duration.value, difficulty.value);
+  gameStore.setSettings(duration.value);
   emit('close');
 }
 </script>
@@ -57,18 +47,6 @@ function saveSettings() {
             min="30"
             max="120"
             step="30"
-          />
-        </div>
-
-        <div class="setting-group">
-          <label for="difficulty">Difficulty: {{ difficulty }}</label>
-          <input
-            id="difficulty"
-            type="range"
-            v-model.number="difficultyIndex"
-            min="0"
-            max="2"
-            step="1"
           />
         </div>
 

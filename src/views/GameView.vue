@@ -2,9 +2,7 @@
 import { useGameStore } from '@/stores/game';
 import { ref, computed, onUnmounted, onMounted } from 'vue';
 import { useRouter } from 'vue-router';
-import easyWords from '@/assets/easy_words.txt?raw';
 import mediumWords from '@/assets/medium_words.txt?raw';
-import hardWords from '@/assets/hard_words.txt?raw';
 
 const gameStore = useGameStore();
 const router = useRouter();
@@ -41,19 +39,13 @@ function addFeedback(x: number, y: number, text: string, type: 'correct' | 'skip
   }, 1000);
 }
 
-// Load words based on difficulty
+// Load words
 if (gameStore.words.length === 0) {
   loadWords();
 }
 
 function loadWords() {
-  const rawWords: string =
-    gameStore.difficulty === 'Easy'
-      ? easyWords
-      : gameStore.difficulty === 'Medium'
-        ? mediumWords
-        : hardWords;
-  gameStore.words = rawWords.split('\n').sort(() => Math.random() - 0.5);
+  gameStore.words = mediumWords.split('\n').sort(() => Math.random() - 0.5);
 }
 
 function nextRound() {
@@ -199,7 +191,6 @@ onUnmounted(() => {
 
     <div class="info">
       <p>Duration: {{ gameStore.roundDuration }}s</p>
-      <p>Difficulty: {{ gameStore.difficulty }}</p>
       <p>Free Skips: {{ gameStore.freeSkips }}</p>
     </div>
 
