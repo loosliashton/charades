@@ -1,9 +1,10 @@
 <script setup lang="ts">
 import { ref, computed } from 'vue';
 import { useRouter } from 'vue-router';
-import { useGameStore } from '@/stores/game';
+import { useGameStore, DEFAULT_TEAM_1_NAME, DEFAULT_TEAM_2_NAME } from '@/stores/game';
 import SettingsModal from '@/components/SettingsModal.vue';
 import HowToPlayModal from '@/components/HowToPlayModal.vue';
+import AppIcon from '@/components/AppIcon.vue';
 
 const router = useRouter();
 const gameStore = useGameStore();
@@ -13,10 +14,11 @@ const team2 = ref('');
 const isSettingsOpen = ref(false);
 const isHowToPlayOpen = ref(false);
 
+const resolvedTeam1 = computed(() => team1.value.trim() || DEFAULT_TEAM_1_NAME);
+const resolvedTeam2 = computed(() => team2.value.trim() || DEFAULT_TEAM_2_NAME);
+
 const canStart = computed(() => {
-  return (
-    team1.value.trim().length > 0 && team2.value.trim().length > 0 && team1.value !== team2.value
-  );
+  return resolvedTeam1.value !== resolvedTeam2.value;
 });
 
 const hasActiveGame = computed(() => {
@@ -37,7 +39,7 @@ function handleNewGame() {
 
 function handleStartGame() {
   if (canStart.value) {
-    gameStore.setTeamNames(team1.value, team2.value);
+    gameStore.setTeamNames(resolvedTeam1.value, resolvedTeam2.value);
     router.push({ name: 'game' });
     gameStore.startGame();
   }
@@ -50,11 +52,11 @@ function handleStartGame() {
       <h1>Backwards Pantomime</h1>
       <div class="header-buttons">
         <button @click="isHowToPlayOpen = true" class="icon-btn help-btn">
-          <span class="icon">❓</span>
+          <AppIcon name="help-circle" :size="22" class="icon" />
           <span class="label">How to Play</span>
         </button>
         <button v-if="!hasActiveGame" @click="isSettingsOpen = true" class="icon-btn settings-btn">
-          <span class="icon">⚙️</span>
+          <AppIcon name="settings" :size="22" class="icon" />
           <span class="label">Settings</span>
         </button>
       </div>
@@ -75,24 +77,16 @@ function handleStartGame() {
     <main v-else>
       <div class="team-input-group">
         <div class="input-wrapper">
-          <label for="team1">Team 1 Name</label>
-          <input
-            id="team1"
-            v-model="team1"
-            placeholder="Enter name for Team 1"
-            autocomplete="off"
-          />
+          <label for="team1">Team 1 Name <span class="optional">(optional)</span></label>
+          <input id="team1" v-model="team1" :placeholder="DEFAULT_TEAM_1_NAME" autocomplete="off" />
         </div>
 
         <div class="input-wrapper">
-          <label for="team2">Team 2 Name</label>
-          <input
-            id="team2"
-            v-model="team2"
-            placeholder="Enter name for Team 2"
-            autocomplete="off"
-          />
+          <label for="team2">Team 2 Name <span class="optional">(optional)</span></label>
+          <input id="team2" v-model="team2" :placeholder="DEFAULT_TEAM_2_NAME" autocomplete="off" />
         </div>
+
+        <p v-if="!canStart" class="error-message">Team names must be different.</p>
       </div>
 
       <button @click="handleStartGame" :disabled="!canStart" class="btn btn-pill btn-primary">
@@ -166,8 +160,8 @@ h1 {
 }
 
 .icon {
-  font-size: 1.5rem;
-  line-height: 1;
+  display: block;
+  flex-shrink: 0;
 }
 
 .label {
@@ -194,6 +188,19 @@ h1 {
 label {
   font-weight: bold;
   color: #555;
+}
+
+.optional {
+  font-weight: normal;
+  color: #888;
+  font-size: 0.9rem;
+}
+
+.error-message {
+  color: #ff4444;
+  font-size: 0.9rem;
+  margin: 0;
+  text-align: left;
 }
 
 input {

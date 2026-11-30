@@ -2,7 +2,6 @@ aircraft
 backbone
 bowtie
 clumsy
-coal
 doctor
 dominoes
 gardening

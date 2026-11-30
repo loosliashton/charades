@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { watch } from 'vue';
+import AppIcon from '@/components/AppIcon.vue';
 
 const props = defineProps<{
   isOpen: boolean;
@@ -48,11 +49,11 @@ watch(
           <p>Hold the device sideways (landscape).</p>
           <div class="phone-visual">
             <div class="screen-area left">
-              <span class="icon">❌</span>
+              <AppIcon name="x-circle" :size="40" class="icon" />
               <span class="label">Tap left side<br />to <strong>SKIP</strong></span>
             </div>
             <div class="screen-area right">
-              <span class="icon">✅</span>
+              <AppIcon name="check-circle" :size="40" class="icon" />
               <span class="label">Tap right side<br />for <strong>NEXT WORD</strong></span>
             </div>
           </div>
@@ -122,7 +123,8 @@ li {
 }
 
 .icon {
-  font-size: 2.5rem;
+  display: block;
+  flex-shrink: 0;
   margin-bottom: 0.5rem;
   filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.2));
 }

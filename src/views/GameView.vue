@@ -3,6 +3,7 @@ import { useGameStore } from '@/stores/game';
 import { ref, computed, onUnmounted, onMounted } from 'vue';
 import { useRouter } from 'vue-router';
 import mediumWords from '@/assets/medium_words.txt?raw';
+import AppIcon from '@/components/AppIcon.vue';
 
 const gameStore = useGameStore();
 const router = useRouter();
@@ -224,8 +225,12 @@ onUnmounted(() => {
       {{ feedback.text }}
     </div>
 
-    <div class="skip-btn" @click="skipWord"></div>
-    <div class="correct-btn" @click="correctWord"></div>
+    <div class="skip-btn" @click="skipWord">
+      <AppIcon name="x-circle" :size="28" :stroke-width="2.25" class="edge-icon skip-icon" />
+    </div>
+    <div class="correct-btn" @click="correctWord">
+      <AppIcon name="check-circle" :size="28" :stroke-width="2.25" class="edge-icon correct-icon" />
+    </div>
   </div>
 
   <div v-else-if="gameStore.gameState === 'postRound'" class="post-round-container">
@@ -352,24 +357,43 @@ onUnmounted(() => {
   }
 }
 
-.skip-btn {
-  position: fixed;
-  top: 0;
-  left: 0;
-  width: 50%;
-  height: 100%;
-  z-index: 5;
-  cursor: pointer;
-}
-
+.skip-btn,
 .correct-btn {
   position: fixed;
   top: 0;
-  right: 0;
   width: 50%;
   height: 100%;
   z-index: 5;
   cursor: pointer;
+  display: flex;
+  align-items: center;
+  box-sizing: border-box;
+}
+
+.skip-btn {
+  left: 0;
+  justify-content: flex-start;
+  padding-left: max(1.25rem, env(safe-area-inset-left));
+}
+
+.correct-btn {
+  right: 0;
+  justify-content: flex-end;
+  padding-right: max(1.25rem, env(safe-area-inset-right));
+}
+
+.edge-icon {
+  opacity: 0.8;
+  pointer-events: none;
+  flex-shrink: 0;
+}
+
+.skip-icon {
+  color: #e53935;
+}
+
+.correct-icon {
+  color: #43a047;
 }
 
 .countdown-overlay {
@@ -435,7 +459,7 @@ onUnmounted(() => {
   flex-direction: column;
   align-items: center;
   text-align: center;
-  padding: 2rem;
+  padding: 2rem 4.5rem;
   box-sizing: border-box;
   color: white;
   mix-blend-mode: difference;

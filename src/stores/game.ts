@@ -1,11 +1,14 @@
 import { defineStore } from 'pinia';
 import { ref, watch } from 'vue';
 
+export const DEFAULT_TEAM_1_NAME = 'Team 1';
+export const DEFAULT_TEAM_2_NAME = 'Team 2';
+
 export const useGameStore = defineStore(
   'game',
   () => {
-    const team1Name = ref('');
-    const team2Name = ref('');
+    const team1Name = ref(DEFAULT_TEAM_1_NAME);
+    const team2Name = ref(DEFAULT_TEAM_2_NAME);
     const team1Score = ref(0);
     const team2Score = ref(0);
     const team1RoundsPlayed = ref(0);
@@ -29,8 +32,8 @@ export const useGameStore = defineStore(
     }
 
     function setTeamNames(t1: string, t2: string) {
-      team1Name.value = t1;
-      team2Name.value = t2;
+      team1Name.value = t1.trim() || DEFAULT_TEAM_1_NAME;
+      team2Name.value = t2.trim() || DEFAULT_TEAM_2_NAME;
     }
 
     function setSettings(duration: number) {
