@@ -4,6 +4,7 @@ import { ref, computed, onUnmounted, onMounted } from 'vue';
 import { useRouter } from 'vue-router';
 import mediumWords from '@/assets/medium_words.txt?raw';
 import AppIcon from '@/components/AppIcon.vue';
+import { playSound } from '@/utils/sounds';
 
 const gameStore = useGameStore();
 const router = useRouter();
@@ -12,12 +13,6 @@ const countdown = ref(0);
 const roundTime = ref(0);
 const totalRoundTime = ref(0);
 let roundTimer: number | undefined;
-
-// Sound effects
-function playSound(filename: string) {
-  const audio = new Audio(`/sounds/${filename}`);
-  audio.play().catch((e) => console.warn('Error playing sound:', e));
-}
 
 // Visual feedback system
 interface Feedback {
@@ -67,10 +62,10 @@ function startCountdown() {
   const tick = () => {
     countdown.value--;
     if (countdown.value > 0) {
-      playSound('low.mp3');
+      playSound('low');
     } else {
       clearInterval(timer);
-      playSound('high.mp3');
+      playSound('high');
       startRound();
     }
   };
@@ -99,7 +94,7 @@ function startRound() {
     roundTime.value = elapsed;
 
     if (roundTime.value >= totalRoundTime.value) {
-      playSound('round_finish.mp3');
+      playSound('roundFinish');
       clearInterval(roundTimer);
       gameStore.roundStartTime = null; // Reset for next round
       gameStore.wordIndex++; // Move to next word
@@ -131,7 +126,7 @@ function skipWord(event: MouseEvent) {
     type = 'penalty';
   }
 
-  playSound('skip.mp3');
+  playSound('skip');
   addFeedback(event.clientX, event.clientY, text, type);
 
   const word = gameStore.words[gameStore.wordIndex] || 'Unknown';
@@ -140,7 +135,7 @@ function skipWord(event: MouseEvent) {
 }
 
 function correctWord(event: MouseEvent) {
-  playSound('correct.mp3');
+  playSound('correct');
   addFeedback(event.clientX, event.clientY, 'Got it!', 'correct');
 
   gameStore.incrementTeamScore(gameStore.currentTeam());
